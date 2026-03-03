@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - Siri-kanya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --indigo-start: #667eea;
+            --indigo-end: #764ba2;
+            --glass: rgba(255,255,255,0.88);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(102,126,234,0.5) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 70%, rgba(118,75,162,0.5) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .container-wrap { position: relative; z-index: 1; }
+
+        /* Hero banner */
+        .hero-banner {
+            border-radius: 2.5rem;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+        }
+        .hero-banner img {
+            width: 100%; height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-banner-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(102,126,234,0.45) 0%, transparent 60%);
+        }
+
+        /* Glass card */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(24px);
+            border: 1.5px solid rgba(255,255,255,0.6);
+            border-radius: 3rem;
+            box-shadow: 0 20px 60px rgba(102,126,234,0.18), 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* Nav buttons */
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 1.1rem 1.5rem;
+            border-radius: 1.5rem;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease, filter 0.3s;
+            width: 100%;
+            text-align: left;
+        }
+        .nav-btn:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 16px 40px rgba(102,126,234,0.28);
+            filter: brightness(1.06);
+        }
+        .nav-btn .icon-wrap {
+            width: 44px; height: 44px;
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+        }
+
+        /* Quote box */
+        .quote-box {
+            background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
+            border-radius: 2rem;
+            border: 1.5px solid rgba(99,102,241,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .quote-box::after {
+            content: '\f10e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: 1.5rem; bottom: -0.5rem;
+            font-size: 5rem;
+            color: rgba(99,102,241,0.08);
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+        }
+
+        /* Page fade in */
+        .page-enter { opacity: 0; transform: translateY(20px); animation: enterAnim 0.7s ease forwards; }
+        @keyframes enterAnim { to { opacity:1; transform:translateY(0); } }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.22s; }
+        .delay-3 { animation-delay: 0.34s; }
+        .delay-4 { animation-delay: 0.46s; }
+
+        /* Divider */
+        .grad-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+            border-radius: 999px;
+            margin: 2rem 0;
+        }
+
+        /* footer */
+        footer { position: relative; z-index: 1; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+<div class="container-wrap max-w-5xl mx-auto">
+
+    <!-- Hero -->
+    <div class="hero-banner mb-10 page-enter">
+        <img src="11606.gif" alt="Header" onerror="this.style.background='linear-gradient(135deg,#667eea,#764ba2)';this.style.height='380px'">
+        <div class="hero-banner-overlay"></div>
+        <div class="absolute bottom-6 left-8">
+            <span class="badge"><i class="fa-solid fa-sparkles"></i> Portfolio 2025</span>
+        </div>
+    </div>
+
+    <!-- Main card -->
+    <div class="glass-card p-8 md:p-14 page-enter delay-1">
+
+        <!-- Title -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl md:text-7xl font-bold text-gray-800 tracking-tight mb-3">My Portfolio</h1>
+            <div class="flex justify-center items-center gap-4 mb-8">
+                <span class="h-0.5 w-14 bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full"></span>
+                <p class="text-indigo-600 font-semibold tracking-[0.35em] uppercase text-xs">Siri-kanya Meeset</p>
+                <span class="h-0.5 w-14 bg-gradient-to-r from-purple-400 to-indigo-400 rounded-full"></span>
+            </div>
+
+            <!-- Quote -->
+            <div class="quote-box p-8 md:p-10 max-w-2xl mx-auto">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <i class="fa-solid fa-star text-yellow-400 text-lg"></i>
+                    <h2 class="text-lg font-bold text-indigo-700 tracking-wide">จุดประสงค์ในการเรียน</h2>
+                </div>
+                <p class="text-lg md:text-xl text-gray-700 leading-relaxed">
+                    ฉันมีความมุ่งมั่นที่จะศึกษาในสาขา
+                    <span class="font-bold text-indigo-600 underline decoration-indigo-200 decoration-wavy">เภสัชศาสตร์</span>
+                    เพื่อพัฒนาความรู้และทักษะในการดูแลสุขภาพของผู้คน
+                </p>
+            </div>
+        </div>
+
+        <div class="grad-divider"></div>
+
+        <!-- Navigation grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <button onclick="location.href='h.html'" class="nav-btn bg-white text-gray-700 shadow-md border border-gray-100">
+                <div class="icon-wrap bg-blue-100 text-blue-600"><i class="fa-solid fa-user-tie"></i></div>
+                <div>
+                    <div class="text-xs text-gray-400 font-medium mb-0.5">Personal</div>
+                    <div class="font-bold">ประวัติส่วนตัว</div>
+                </div>
+            </button>
+
+            <button onclick="location.href='at.html'" class="nav-btn text-white shadow-lg"
+                style="background: linear-gradient(135deg,#667eea,#6366f1)">
+                <div class="icon-wrap bg-white/20 text-white">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-white/70 font-medium mb-0.5">Activities</div>
+                    <div class="font-bold">กิจกรรม</div>
+                </div>
+            </button>
+
+            <button onclick="location.href='c.html'" class="nav-btn text-white shadow-lg"
+                style="background: linear-gradient(135deg,#764ba2,#9333ea)">
+                <div class="icon-wrap bg-white/20 text-white"><i class="fa-solid fa-medal"></i></div>
+                <div>
+                    <div class="text-xs text-white/70 font-medium mb-0.5">Awards</div>
+                    <div class="font-bold">เกียรติบัตร</div>
+                </div>
+            </button>
+
+            <button onclick="location.href='ai.html'" class="nav-btn text-white shadow-lg"
+                style="background: linear-gradient(135deg,#ec4899,#db2777)">
+                <div class="icon-wrap bg-white/20 text-white"><i class="fa-solid fa-microchip"></i></div>
+                <div>
+                    <div class="text-xs text-white/70 font-medium mb-0.5">Generative</div>
+                    <div class="font-bold">งานจาก AI</div>
+                </div>
+            </button>
+
+            <button onclick="location.href='e.html'" class="nav-btn text-white shadow-lg"
+                style="background: linear-gradient(135deg,#60a5fa,#3b82f6)">
+                <div class="icon-wrap bg-white/20 text-white"><i class="fa-solid fa-circle-play"></i></div>
+                <div>
+                    <div class="text-xs text-white/70 font-medium mb-0.5">Intro</div>
+                    <div class="font-bold">แนะนำตัว</div>
+                </div>
+            </button>
+        </div>
+    </div>
+
+    <footer class="mt-10 text-center text-white/50 text-xs tracking-widest uppercase pb-4 page-enter delay-4">
+        <i class="fa-solid fa-code mr-2"></i>© 2025 SIRI-KANYA MEESET • Built with Passion
+    </footer>
+</div>
+</body>
+</html>

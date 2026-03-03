@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เกียรติบัตร - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Kanit', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 20% 20%, rgba(102,126,234,0.4) 0%, transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(118,75,162,0.4) 0%, transparent 55%); pointer-events: none; z-index: 0; }
+        .z1 { position: relative; z-index: 1; }
+        .glass-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(20px); border: 1.5px solid rgba(255,255,255,0.7); border-radius: 2.5rem; box-shadow: 0 24px 60px rgba(102,126,234,0.2); }
+        .back-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.18); color: white; font-weight: 600; font-size: 0.9rem; padding: 0.6rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); transition: background 0.25s; backdrop-filter: blur(8px); }
+        .back-pill:hover { background: rgba(255,255,255,0.32); }
+        .section-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg,#667eea,#764ba2); color: white; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 999px; }
+        .cert-card { background: white; border-radius: 1.5rem; border: 1.5px solid rgba(99,102,241,0.1); box-shadow: 0 4px 20px rgba(102,126,234,0.08); transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s; overflow: hidden; display: flex; flex-direction: column; }
+        .cert-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px rgba(102,126,234,0.2); }
+        .cert-img-wrap { position: relative; background: linear-gradient(135deg,#eef2ff,#f5f3ff); overflow: hidden; flex-shrink: 0; }
+        .cert-img-wrap img { width: 100%; height: 200px; object-fit: cover; display: block; transition: transform 0.4s ease; }
+        .cert-card:hover .cert-img-wrap img { transform: scale(1.04); }
+        .cert-num { position: absolute; top: 0.75rem; left: 0.75rem; width: 32px; height: 32px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; font-weight: 700; font-size: 0.8rem; border-radius: 8px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(102,126,234,0.4); }
+        .cert-tag { position: absolute; top: 0.75rem; right: 0.75rem; font-size: 0.65rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; }
+        .cert-body { padding: 1.2rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; flex-grow: 1; }
+        .cert-title { font-size: 0.95rem; font-weight: 700; color: #1e1b4b; line-height: 1.4; }
+        .cert-desc { font-size: 0.8rem; color: #6b7280; line-height: 1.6; }
+        .cert-meta { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid #f0f0ff; }
+        .meta-chip { display: inline-flex; align-items: center; gap: 0.3rem; font-size: 0.68rem; font-weight: 600; color: #6366f1; background: #eef2ff; padding: 0.28rem 0.65rem; border-radius: 999px; }
+        .meta-chip.org { color: #7c3aed; background: #f5f3ff; }
+        .stats-bar { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(99,102,241,0.1); border-radius: 1.5rem; overflow: hidden; margin-bottom: 2rem; }
+        .stat-item { background: white; padding: 1.2rem; text-align: center; }
+        .stat-num { font-size: 2rem; font-weight: 700; background: linear-gradient(135deg,#667eea,#764ba2); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+        .stat-label { font-size: 0.72rem; color: #9ca3af; font-weight: 500; margin-top: 0.3rem; }
+        .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp 0.6s ease forwards; }
+        @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+        .d0{animation-delay:0s;} .d1{animation-delay:.06s;} .d2{animation-delay:.12s;} .d3{animation-delay:.18s;} .d4{animation-delay:.24s;} .d5{animation-delay:.3s;} .d6{animation-delay:.36s;} .d7{animation-delay:.42s;} .d8{animation-delay:.48s;} .d9{animation-delay:.54s;} .d10{animation-delay:.6s;}
+    </style>
+</head>
+<body class="p-4 md:p-8">
+<div class="z1 max-w-6xl mx-auto">
+
+    <div class="flex items-center justify-between mb-8 fade-up d0">
+        <a href="index.html" class="back-pill"><i class="fa-solid fa-arrow-left"></i> หน้าแรก</a>
+        <span class="text-white/60 text-sm font-medium tracking-widest uppercase hidden sm:block">Certificates</span>
+        <a href="h.html" class="back-pill"><i class="fa-solid fa-user"></i> ประวัติ</a>
+    </div>
+
+    <div class="glass-card p-8 md:p-12 fade-up d1">
+        <div class="mb-8">
+            <span class="section-badge mb-3"><i class="fa-solid fa-medal"></i> Awards & Certificates</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2">รางวัลและเกียรติบัตร</h1>
+            <p class="text-gray-400 mt-1 text-sm">ความสำเร็จและการยอมรับที่ได้รับตลอดช่วงการศึกษา</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">เกียรติบัตร</div></div>
+            <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">ปีการศึกษา</div></div>
+            <div class="stat-item"><div class="stat-num">5+</div><div class="stat-label">หน่วยงาน</div></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+            <div class="cert-card fade-up d1">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c1.jpg" alt="เกียรติบัตรที่ 1">
+                    <div class="cert-num">1</div>
+                    <span class="cert-tag" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-utensils"></i> อาหาร</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">การประกวดเมนูเพื่อสุขภาพด้วยธัญพืชในชุมชน</p>
+                    <p class="cert-desc">ศึกษาเกี่ยวกับอาหารจากธัญพืชในชุมชนมาทำเมนูแข่งขัน</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 16 ส.ค. 2567</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d2">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c2.jpg" alt="เกียรติบัตรที่ 2">
+                    <div class="cert-num">2</div>
+                    <span class="cert-tag" style="background:#dbeafe;color:#1d4ed8"><i class="fa-solid fa-child"></i> สิทธิเด็ก</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">เข้าร่วมฝึกอบรมโครงการพัฒนาและคุ้มครองเด็ก</p>
+                    <p class="cert-desc">ความรู้เรื่องสิทธิเด็ก การคุ้มครองและพัฒนาเด็กตามวัย ทักษะดูแลและป้องกันปัญหา</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 16 ก.ย. 2567</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-landmark"></i> นายกเทศมนตรีตำบลบรรพตพิสัย</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d3">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c3.jpg" alt="เกียรติบัตรที่ 3">
+                    <div class="cert-num">3</div>
+                    <span class="cert-tag" style="background:#fef9c3;color:#ca8a04"><i class="fa-solid fa-star"></i> ดีเยี่ยม</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">นักเรียนกระทำความดี ระดับดีเยี่ยม ประจำปีการศึกษา 2567</p>
+                    <p class="cert-desc">ได้รับเกียรติบัตรจากการประพฤติตัวดี มาโรงเรียนตรงเวลาสม่ำเสมอ</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 16 พ.ค. 2568</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d4">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c4.jpg" alt="เกียรติบัตรที่ 4">
+                    <div class="cert-num">4</div>
+                    <span class="cert-tag" style="background:#fce7f3;color:#be185d"><i class="fa-solid fa-heart"></i> ชุมชน</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">โครงการสร้างจิตสำนึกรักชุมชน</p>
+                    <p class="cert-desc">มีจิตสำนึกที่ดีต่อชุมชนและงานฝีมือของคนในชุมชนบรรพตพิสัย</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 7 ก.ย. 2566</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-landmark"></i> เทศบาลตำบลบรรพตพิสัย</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d5">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c5.jpg" alt="เกียรติบัตรที่ 5">
+                    <div class="cert-num">5</div>
+                    <span class="cert-tag" style="background:#ede9fe;color:#7c3aed"><i class="fa-solid fa-film"></i> สื่อสร้างสรรค์</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">การประกวดภาพยนตร์สั้น</p>
+                    <p class="cert-desc">ทำหนังสั้น ทำงานเป็นทีม วางแผนให้ทันกำหนดส่ง</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 25 ก.ย. 2567</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d6">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c6.jpg" alt="เกียรติบัตรที่ 6">
+                    <div class="cert-num">6</div>
+                    <span class="cert-tag" style="background:#fff7ed;color:#c2410c"><i class="fa-solid fa-hands-praying"></i> วัฒนธรรม</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">การแข่งขันสวดมนต์หมู่ทำนองสรภัญญะ</p>
+                    <p class="cert-desc">ฝึกสมาธิสวดมนต์พร้อมเพรียงกับเพื่อน จำบทสวดได้อย่างแม่นยำ</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 25 ส.ค. 2566</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d7">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c7.jpg" alt="เกียรติบัตรที่ 7">
+                    <div class="cert-num">7</div>
+                    <span class="cert-tag" style="background:#f0fdf4;color:#15803d"><i class="fa-solid fa-robot"></i> หุ่นยนต์</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">งานศิลปหัตถกรรมนักเรียน ระดับเขตพื้นที่การศึกษา ครั้งที่ ๗๑</p>
+                    <p class="cert-desc">แข่งขันหุ่นยนต์ สพฐ. ระดับสูง บริหารเวลาและทำงานเป็นทีม</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 3 ธ.ค. 2566</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-building-columns"></i> สพม.นครสวรรค์</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d8">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c8.jpg" alt="เกียรติบัตรที่ 8">
+                    <div class="cert-num">8</div>
+                    <span class="cert-tag" style="background:#fdf4ff;color:#9333ea"><i class="fa-solid fa-masks-theater"></i> วิชาการ</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">เปิดบ้านสืบสานวัฒนธรรมไทย ๑ School 9 Product 9 Career</p>
+                    <p class="cert-desc">นักเรียนแกนนำ กิจกรรมเปิดโลกวิชาการ</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 12 ก.พ. 2566</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d9">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c9.jpg" alt="เกียรติบัตรที่ 9">
+                    <div class="cert-num">9</div>
+                    <span class="cert-tag" style="background:#eff6ff;color:#2563eb"><i class="fa-solid fa-calculator"></i> คณิตศาสตร์</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">การแข่งขันศิลปะทางคณิตศาสตร์ ระดับชั้นมัธยมศึกษาตอนปลาย</p>
+                    <p class="cert-desc">คิดเลขเร็ว ตอบคำถามได้รวดเร็ว บริหารเวลาในการคิดได้ดี</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 23 ส.ค. 2567</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cert-card fade-up d10">
+                <div class="cert-img-wrap">
+                    <img src="Certificate/c10.jpg" alt="เกียรติบัตรที่ 10">
+                    <div class="cert-num">10</div>
+                    <span class="cert-tag" style="background:#f0fdf4;color:#16a34a"><i class="fa-solid fa-seedling"></i> จิตสำนึก</span>
+                </div>
+                <div class="cert-body">
+                    <p class="cert-title">กิจกรรมสร้างจิตสำนึกการทำความดี</p>
+                    <p class="cert-desc">ฝึกวินัย รักษาระเบียบ และช่วยเหลือสังคม</p>
+                    <div class="cert-meta">
+                        <span class="meta-chip"><i class="fa-solid fa-calendar"></i> 18 ส.ค. 2567</span>
+                        <span class="meta-chip org"><i class="fa-solid fa-school"></i> รร.บรรพตพิสัยพิทยาคม</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer class="mt-10 text-center text-white/50 text-xs tracking-widest uppercase pb-4">
+        <i class="fa-solid fa-code mr-2"></i>&copy; 2025 SIRI-KANYA MEESET &bull; Built with Passion
+    </footer>
+</div>
+</body>
+</html>

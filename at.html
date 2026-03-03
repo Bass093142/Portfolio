@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>กิจกรรม - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Kanit', sans-serif; min-height: 100vh; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        body::before { content: ''; position: fixed; inset: 0; background: radial-gradient(ellipse at 20% 20%, rgba(102,126,234,0.4) 0%, transparent 55%), radial-gradient(ellipse at 80% 80%, rgba(118,75,162,0.4) 0%, transparent 55%); pointer-events: none; z-index: 0; }
+        .glass-card { position: relative; z-index: 1; background: rgba(255,255,255,0.95); border-radius: 2.5rem; box-shadow: 0 24px 60px rgba(102,126,234,0.2); border: 2px solid rgba(255,255,255,0.7); }
+        .back-pill { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(255,255,255,0.18); color: white; font-weight: 600; font-size: 0.9rem; padding: 0.6rem 1.25rem; border-radius: 999px; text-decoration: none; border: 1.5px solid rgba(255,255,255,0.3); transition: background 0.25s; backdrop-filter: blur(8px); }
+        .back-pill:hover { background: rgba(255,255,255,0.32); }
+        .activity-card { background: white; border-radius: 1.5rem; border: 1.5px solid rgba(99,102,241,0.1); box-shadow: 0 4px 20px rgba(102,126,234,0.08); transition: transform 0.3s, box-shadow 0.3s; overflow: hidden; }
+        .activity-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(102,126,234,0.18); }
+        .activity-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+        .activity-num { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; font-weight: 700; font-size: 0.9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .section-title { font-size: 2.2rem; font-weight: 700; color: #1e1b4b; }
+        .section-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg,#667eea,#764ba2); color: white; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 999px; margin-bottom: 0.75rem; }
+        .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp 0.6s ease forwards; }
+        @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+        .d1{animation-delay:.08s;} .d2{animation-delay:.16s;} .d3{animation-delay:.24s;} .d4{animation-delay:.32s;} .d5{animation-delay:.4s;}
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div style="position:relative;z-index:1" class="max-w-5xl mx-auto">
+        <div class="flex items-center justify-between mb-8 fade-up">
+            <a href="index.html" class="back-pill"><i class="fa-solid fa-arrow-left"></i> หน้าแรก</a>
+            <span class="text-white/60 text-sm font-medium tracking-widest uppercase hidden sm:block">Activities</span>
+            <a href="h.html" class="back-pill"><i class="fa-solid fa-user"></i> ประวัติ</a>
+        </div>
+
+        <div class="glass-card p-8 md:p-12 fade-up d1">
+            <div class="mb-10">
+                <span class="section-badge"><i class="fa-solid fa-calendar-star"></i> Activities</span>
+                <h1 class="section-title">ภาพกิจกรรม</h1>
+                <p class="text-gray-500 mt-1">กิจกรรมและประสบการณ์ที่ผ่านมา</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Activity 1 -->
+                <div class="activity-card fade-up d1">
+                    <div style="position:relative">
+                        <img src="Activity/a1.jpg" alt="ทุนการศึกษา" class="activity-img">
+                        <div style="position:absolute;top:1rem;left:1rem">
+                            <span style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.7rem;font-weight:700">2566</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="activity-num mt-0.5">1</div>
+                            <h3 class="text-lg font-bold text-gray-800 leading-snug">ได้รับทุนการศึกษาจากทางโรงเรียน</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed ml-12">ทางโรงเรียนบรรพตพิสัยพิทยาคมได้แจกทุนการศึกษาในปี 2566 เพื่อช่วยเหลือนักเรียน</p>
+                        <div class="ml-12 mt-3 flex items-center gap-2 text-indigo-500 text-xs font-semibold">
+                            <i class="fa-solid fa-award"></i> ทุนการศึกษา
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 2 -->
+                <div class="activity-card fade-up d2">
+                    <div style="position:relative">
+                        <img src="Activity/a2.jpg" alt="ประกวดเมนู" class="activity-img">
+                        <div style="position:absolute;top:1rem;left:1rem">
+                            <span style="background:linear-gradient(135deg,#10b981,#059669);color:white;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.7rem;font-weight:700">การแข่งขัน</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="activity-num mt-0.5">2</div>
+                            <h3 class="text-lg font-bold text-gray-800 leading-snug">การประกวดเมนูเพื่อสุขภาพด้วยธัญพืชในชุมชน</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed ml-12">ได้ศึกษาเกี่ยวกับอาหารจากธัญพืชในชุมชนมาทำอาหารเพื่อแข่งขัน</p>
+                        <div class="ml-12 mt-3 flex items-center gap-2 text-green-500 text-xs font-semibold">
+                            <i class="fa-solid fa-utensils"></i> การแข่งขันทำอาหาร
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 3 -->
+                <div class="activity-card fade-up d3">
+                    <div style="position:relative">
+                        <img src="Activity/a3.jpg" alt="ถือพาน" class="activity-img">
+                        <div style="position:absolute;top:1rem;left:1rem">
+                            <span style="background:linear-gradient(135deg,#f59e0b,#d97706);color:white;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.7rem;font-weight:700">2567</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="activity-num mt-0.5">3</div>
+                            <h3 class="text-lg font-bold text-gray-800 leading-snug">ตัวแทนถือพานประจำปีการศึกษา 2567</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed ml-12">ได้เป็นตัวแทนห้องถือพานในพิธีวันไหว้ครู</p>
+                        <div class="ml-12 mt-3 flex items-center gap-2 text-yellow-500 text-xs font-semibold">
+                            <i class="fa-solid fa-hands-praying"></i> พิธีวันไหว้ครู
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 4 -->
+                <div class="activity-card fade-up d4">
+                    <div style="position:relative">
+                        <img src="Activity/a4.jpg" alt="CPR" class="activity-img">
+                        <div style="position:absolute;top:1rem;left:1rem">
+                            <span style="background:linear-gradient(135deg,#ef4444,#dc2626);color:white;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.7rem;font-weight:700">CPR</span>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="flex items-start gap-3 mb-2">
+                            <div class="activity-num mt-0.5">4</div>
+                            <h3 class="text-lg font-bold text-gray-800 leading-snug">โครงการฝึกอบรมการช่วยชีวิต</h3>
+                        </div>
+                        <p class="text-gray-500 text-sm leading-relaxed ml-12">ได้ฝึกอบรมการช่วยชีวิตคนที่หัวใจล้มเหลวโดยการปั๊มหัวใจ (CPR)</p>
+                        <div class="ml-12 mt-3 flex items-center gap-2 text-red-500 text-xs font-semibold">
+                            <i class="fa-solid fa-heart-pulse"></i> ทักษะช่วยชีวิต
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity 5 -->
+                <div class="activity-card fade-up d5 md:col-span-2">
+                    <div class="flex flex-col md:flex-row">
+                        <div style="position:relative;flex-shrink:0">
+                            <img src="Activity/a5.jpg" alt="ละคร" style="width:100%;height:220px;object-fit:cover;display:block" class="md:w-72 md:h-full rounded-none">
+                            <div style="position:absolute;top:1rem;left:1rem">
+                                <span style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);color:white;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.7rem;font-weight:700">การแสดง</span>
+                            </div>
+                        </div>
+                        <div class="p-6 flex flex-col justify-center">
+                            <div class="flex items-start gap-3 mb-2">
+                                <div class="activity-num mt-0.5">5</div>
+                                <h3 class="text-xl font-bold text-gray-800">ละครหลังตึก</h3>
+                            </div>
+                            <p class="text-gray-500 text-sm leading-relaxed ml-12">ได้ทำการแสดงละครให้กับทางโรงเรียน เป็นการแสดงละครไทยเรื่องขุนช้างขุนแผน</p>
+                            <div class="ml-12 mt-3 flex items-center gap-2 text-purple-500 text-xs font-semibold">
+                                <i class="fa-solid fa-masks-theater"></i> ละครไทย — ขุนช้างขุนแผน
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-10 text-center text-white/50 text-xs tracking-widest uppercase pb-4">
+            <i class="fa-solid fa-code mr-2"></i>&copy; 2025 SIRI-KANYA MEESET
+        </footer>
+    </div>
+</body>
+</html>
